@@ -1,3 +1,4 @@
+
 name: Podman CI Pipeline
 
 on:
@@ -18,8 +19,16 @@ jobs:
       - name: Check Podman version
         run: podman --version
 
-      - name: Check Podman information
-        run: podman info
+      - name: Build Podman image
+        run: podman build -t podman-demo:v1 .
 
-      - name: Test Podman
-        run: echo "Hello Gitesh! Podman CI Pipeline is working."
+      - name: Run container
+        run: podman run -d --name podman-demo-ci -p 8081:80 podman-demo:v1
+
+      - name: Test application
+        run: curl --fail http://localhost:8081
+
+      - name: Cleanup container
+        if: always()
+        run: podman rm -f podman-demo-ci || true
+
