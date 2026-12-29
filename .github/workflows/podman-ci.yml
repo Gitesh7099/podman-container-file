@@ -1,0 +1,25 @@
+name: Podman CI Pipeline
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  podman-test:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Podman version
+        run: podman --version
+
+      - name: Check Podman information
+        run: podman info
+
+      - name: Test Podman
+        run: echo "Hello Gitesh! Podman CI Pipeline is working."
