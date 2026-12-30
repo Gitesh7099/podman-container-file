@@ -1,0 +1,24 @@
+
+name: Container Image Build
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Check Podman
+        run: podman --version
+
+      - name: Build Container Image
+        run: podman build -t podman-demo:v1 .
+
+      - name: Verify Image
+        run: podman images
